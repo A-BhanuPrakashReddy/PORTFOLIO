@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhanu Prakash Reddy | CSE (AIML)</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --surface: #0c1120;
+    --card: #111827;
+    --accent: #4f9cf9;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --text: #f0f4ff;
+    --muted: #8892a4;
+    --border: rgba(79,156,249,0.15);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none; z-index: 0; opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 5%; height: 58px;
+    background: rgba(5,8,16,0.88); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .nav-links { display: flex; list-style: none; }
+  .nav-links a { padding: 0 0.9rem; height: 58px; display: flex; align-items: center; color: var(--muted); font-size: 0.85rem; font-weight: 500; text-decoration: none; transition: color 0.2s; border-bottom: 2px solid transparent; }
+  .nav-links a:hover { color: var(--text); border-bottom-color: var(--accent); }
+
+  .page-wrap { position: relative; z-index: 1; }
+  .page { max-width: 1060px; margin: 0 auto; padding: 0 5%; }
+
+  /* HERO */
+  .hero { padding: 7.5rem 0 5rem; }
+  .hero-inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 3rem; }
+
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(79,156,249,0.1); border: 1px solid rgba(79,156,249,0.3);
+    color: var(--accent); font-size: 0.76rem; font-weight: 600;
+    padding: 0.3rem 0.9rem; border-radius: 100px; letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 1.4rem;
+  }
+  .status-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent3); animation: pulse 2s infinite; flex-shrink: 0; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+
+  h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.6rem, 5.5vw, 4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; }
+  .name-accent { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub { margin-top: 1.2rem; color: var(--muted); font-size: 1rem; max-width: 480px; line-height: 1.8; }
+
+  .hero-actions { display: flex; gap: 0.8rem; margin-top: 2rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.72rem 1.6rem; background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s; box-shadow: 0 0 28px rgba(79,156,249,0.3);
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.72rem 1.6rem; border: 1px solid var(--border);
+    color: var(--text); border-radius: 8px; font-weight: 500; font-size: 0.9rem;
+    background: rgba(255,255,255,0.03); text-decoration: none; cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  .social-row { display: flex; gap: 0.7rem; margin-top: 1.8rem; flex-wrap: wrap; }
+  .social-chip {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    padding: 0.42rem 0.9rem; border: 1px solid var(--border);
+    border-radius: 6px; background: rgba(255,255,255,0.03);
+    color: var(--muted); font-size: 0.8rem; font-weight: 500; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .social-chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .social-chip svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* STATS BOX — fixed sizing */
+  .hero-stats {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; background: var(--card);
+    width: 170px; flex-shrink: 0;
+  }
+  .stat-item {
+    padding: 1.1rem 1.3rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 0.25rem;
+  }
+  .stat-item:last-child { border-bottom: none; }
+  .stat-n {
+    font-family: 'Syne', sans-serif; font-size: 1.75rem; font-weight: 800;
+    letter-spacing: -0.04em; line-height: 1;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-l { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+
+  /* SECTIONS */
+  .section { padding: 4rem 0; }
+  .alt-bg { background: var(--surface); }
+  .sec-header { margin-bottom: 2.5rem; }
+  .sec-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .sec-title { font-family: 'Syne', sans-serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; letter-spacing: -0.03em; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; transition: border-color 0.25s, transform 0.25s; }
+  .skill-card:hover { border-color: rgba(79,156,249,0.5); transform: translateY(-3px); }
+  .skill-card-icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
+  .skill-card-title { font-family: 'Syne', sans-serif; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag { border-radius: 5px; padding: 0.18rem 0.6rem; font-size: 0.74rem; font-weight: 500; }
+  .tag-blue { background: rgba(79,156,249,0.1); border: 1px solid rgba(79,156,249,0.25); color: var(--accent); }
+  .tag-green { background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.22); color: var(--accent3); }
+  .tag-purple { background: rgba(167,139,250,0.08); border: 1px solid rgba(167,139,250,0.22); color: var(--accent2); }
+  .tag-default { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--muted); }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.8rem; display: flex; flex-direction: column; transition: border-color 0.25s, transform 0.25s; }
+  .project-card:hover { border-color: rgba(167,139,250,0.45); transform: translateY(-4px); }
+  .project-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
+  .project-icon { font-size: 1.8rem; }
+  .project-src { font-size: 0.78rem; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 0.22rem 0.65rem; font-weight: 500; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+  .project-src:hover { border-color: var(--accent); color: var(--accent); }
+  .project-title { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.7rem; }
+  .project-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.8; flex-grow: 1; margin-bottom: 1.4rem; }
+  .project-techs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
+  .tech-badge { font-size: 0.72rem; font-weight: 600; background: rgba(167,139,250,0.1); color: var(--accent2); border-radius: 5px; padding: 0.15rem 0.55rem; border: 1px solid rgba(167,139,250,0.2); }
+
+  /* EXPERIENCE */
+  .exp-card { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 14px; padding: 2rem 2.2rem; }
+  .exp-card:hover { border-left-color: var(--accent3); }
+  .exp-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.2rem; }
+  .exp-title { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; }
+  .exp-company { color: var(--accent); font-size: 0.88rem; font-weight: 500; margin-top: 0.2rem; }
+  .period-pill { background: rgba(79,156,249,0.1); border: 1px solid rgba(79,156,249,0.25); color: var(--accent); font-size: 0.76rem; font-weight: 600; padding: 0.28rem 0.85rem; border-radius: 100px; white-space: nowrap; }
+  .exp-points { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .exp-points li { color: var(--muted); font-size: 0.9rem; padding-left: 1.2rem; position: relative; }
+  .exp-points li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 0.8rem; }
+
+  /* EDUCATION */
+  .edu-row { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 0; border-bottom: 1px solid var(--border); gap: 1rem; flex-wrap: wrap; }
+  .edu-row:last-child { border-bottom: none; }
+  .edu-deg { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; }
+  .edu-school { color: var(--muted); font-size: 0.83rem; margin-top: 0.15rem; }
+  .edu-right { text-align: right; flex-shrink: 0; }
+  .edu-score { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .edu-year { font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; }
+
+  /* CERTIFICATIONS */
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .cert-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.3rem; display: flex; align-items: flex-start; gap: 0.8rem; transition: border-color 0.2s, transform 0.2s; }
+  .cert-card:hover { border-color: rgba(52,211,153,0.4); transform: translateY(-2px); }
+  .cert-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .cert-name { font-size: 0.85rem; font-weight: 600; line-height: 1.4; }
+  .cert-by { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* CONTACT */
+  .contact-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .contact-heading { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.8rem; }
+  .contact-sub { color: var(--muted); font-size: 0.9rem; line-height: 1.8; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 0.9rem;
+    padding: 0.85rem 1.1rem; background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border); border-radius: 9px; text-decoration: none; color: var(--text);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-item:hover { border-color: var(--accent); transform: translateX(4px); }
+  .contact-icon { width: 34px; height: 34px; border-radius: 7px; background: rgba(79,156,249,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-icon svg { width: 15px; height: 15px; }
+  .contact-label { font-size: 0.7rem; color: var(--muted); }
+  .contact-val { font-size: 0.85rem; font-weight: 500; word-break: break-all; }
+
+  footer { text-align: center; padding: 2rem 5%; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); position: relative; z-index: 1; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .page { padding: 0 1.2rem; }
+    .hero { padding: 6rem 0 3rem; }
+    .hero-inner { flex-direction: column; gap: 2rem; }
+    .hero-stats { width: 100%; flex-direction: row; border-radius: 12px; }
+    .stat-item { flex: 1; border-bottom: none; border-right: 1px solid var(--border); padding: 1rem; }
+    .stat-item:last-child { border-right: none; }
+    .stat-n { font-size: 1.4rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .contact-box { grid-template-columns: 1fr; gap: 2rem; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">BPR.</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="page-wrap" style="background:var(--bg);">
+  <div class="page">
+    <div class="hero" id="about">
+      <div class="hero-inner" style="animation: fadeUp 0.7s ease both;">
+        <div>
+          <div class="status-pill">Available for Opportunities</div>
+          <h1>Avula<br><span class="name-accent">Bhanu Prakash</span><br>Reddy</h1>
+          <p class="hero-sub">Final year B.Tech CSE (AIML) student at Mohan Babu University. Strong in DSA, Java full-stack development, and building real-world applications.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Projects →</button>
+            <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get In Touch</button>
+          </div>
+          <div class="social-row">
+            <a href="https://github.com/A-BhanuPrakashReddy" target="_blank" class="social-chip">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/bhanurprakashreddy/" target="_blank" class="social-chip">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+            <a href="https://leetcode.com/u/A_bhanu_prakash_reddy/" target="_blank" class="social-chip">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 00-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 00-1.209 2.104 5.35 5.35 0 00-.125.513 5.527 5.527 0 00.062 2.362 5.83 5.83 0 00.349 1.017 5.938 5.938 0 001.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 00-1.951-.003l-2.396 2.392a3.021 3.021 0 01-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 01.066-.523 2.545 2.545 0 01.619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 00-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l1.006-1.247a1.372 1.372 0 00-.238-1.928A1.372 1.372 0 0013.483 0z"/></svg>
+              LeetCode
+            </a>
+            <span class="social-chip" onclick="copyEmail()" style="cursor:pointer;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+              Email
+            </span>
+            <a href="tel:+919390661407" class="social-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              +91 93906 61407
+            </a>
+          </div>
+        </div>
+
+        <!-- STATS — fixed width, no overflow -->
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-n">8.95</span>
+            <span class="stat-l">CGPA</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-n">300+</span>
+            <span class="stat-l">DSA Problems</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-n">3+</span>
+            <span class="stat-l">Certifications</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-n">2027</span>
+            <span class="stat-l">Graduating</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="page-wrap alt-bg">
+  <div class="page">
+    <div class="section reveal" id="skills">
+      <div class="sec-header">
+        <div class="sec-label">Skills</div>
+        <div class="sec-title">Tools & Technologies</div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-card-icon">💻</div>
+          <div class="skill-card-title">Languages</div>
+          <div class="tags">
+            <span class="tag tag-blue">Java</span>
+            <span class="tag tag-blue">Python</span>
+            <span class="tag tag-blue">C</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-icon">🌐</div>
+          <div class="skill-card-title">Web & Database</div>
+          <div class="tags">
+            <span class="tag tag-green">HTML</span>
+            <span class="tag tag-green">CSS</span>
+            <span class="tag tag-green">JavaScript</span>
+            <span class="tag tag-green">MySQL</span>
+            <span class="tag tag-green">JDBC</span>
+            <span class="tag tag-green">REST API</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-icon">🧠</div>
+          <div class="skill-card-title">Core CS</div>
+          <div class="tags">
+            <span class="tag tag-purple">DSA</span>
+            <span class="tag tag-purple">OOP</span>
+            <span class="tag tag-purple">DBMS</span>
+            <span class="tag tag-purple">OS</span>
+            <span class="tag tag-purple">CN</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-icon">🛠️</div>
+          <div class="skill-card-title">Tools & Platforms</div>
+          <div class="tags">
+            <span class="tag tag-default">Git & GitHub</span>
+            <span class="tag tag-default">VS Code</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="page-wrap" style="background:var(--bg);">
+  <div class="page">
+    <div class="section reveal" id="projects">
+      <div class="sec-header">
+        <div class="sec-label">Projects</div>
+        <div class="sec-title">Things I've Built</div>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-top"><div class="project-icon">🏦</div></div>
+          <div class="project-title">Bank Management System</div>
+          <p class="project-desc">Java-based banking application for account management, real-time transactions, and balance tracking. Integrated JDBC and MySQL for secure data handling with OOP-based authentication.</p>
+          <div class="project-techs">
+            <span class="tech-badge">Java</span>
+            <span class="tech-badge">JDBC</span>
+            <span class="tech-badge">MySQL</span>
+            <span class="tech-badge">OOP</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-icon">🏗️</div>
+            <a href="https://github.com/A-BhanuPrakashReddy" target="_blank" class="project-src">Source ↗</a>
+          </div>
+          <div class="project-title">Smart Procurement Vendor Management System</div>
+          <p class="project-desc">Full-stack system to automate procurement workflows. Features CRUD operations, REST APIs, authentication, and a responsive UI with database-backed vendor and purchase tracking.</p>
+          <div class="project-techs">
+            <span class="tech-badge">Java</span>
+            <span class="tech-badge">JavaScript</span>
+            <span class="tech-badge">MySQL</span>
+            <span class="tech-badge">REST API</span>
+            <span class="tech-badge">HTML/CSS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="page-wrap alt-bg">
+  <div class="page">
+    <div class="section reveal" id="experience">
+      <div class="sec-header">
+        <div class="sec-label">Experience</div>
+        <div class="sec-title">Work Experience</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-top">
+          <div>
+            <div class="exp-title">Java Full Stack Intern</div>
+            <div class="exp-company">Infosys Springboard</div>
+          </div>
+          <span class="period-pill">Feb 2026 – Apr 2026</span>
+        </div>
+        <ul class="exp-points">
+          <li>Completed a virtual internship on Java Full Stack Development covering backend, database integration, and application design.</li>
+          <li>Worked with Java, SQL, RESTful services, and industry software development workflows through practical assignments.</li>
+          <li>Strengthened debugging, problem-solving, and collaborative development skills.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="page-wrap" style="background:var(--bg);">
+  <div class="page">
+    <div class="section reveal" id="education">
+      <div class="sec-header">
+        <div class="sec-label">Education</div>
+        <div class="sec-title">Academic Background</div>
+      </div>
+      <div class="edu-row">
+        <div>
+          <div class="edu-deg">B.Tech — CSE (Artificial Intelligence & Machine Learning)</div>
+          <div class="edu-school">Mohan Babu University, Tirupati</div>
+        </div>
+        <div class="edu-right">
+          <div class="edu-score">8.95 CGPA</div>
+          <div class="edu-year">2023 – 2027</div>
+        </div>
+      </div>
+      <div class="edu-row">
+        <div>
+          <div class="edu-deg">Class 12 — Mathematics, Physics, Chemistry</div>
+          <div class="edu-school">Sri Chaitanya College</div>
+        </div>
+        <div class="edu-right">
+          <div class="edu-score">98%</div>
+          <div class="edu-year">2021 – 2023</div>
+        </div>
+      </div>
+      <div class="edu-row">
+        <div>
+          <div class="edu-deg">Class 10</div>
+          <div class="edu-school">Keshava Reddy School</div>
+        </div>
+        <div class="edu-right">
+          <div class="edu-score">96%</div>
+          <div class="edu-year">2020 – 2021</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<div class="page-wrap alt-bg">
+  <div class="page">
+    <div class="section reveal">
+      <div class="sec-header">
+        <div class="sec-label">Achievements</div>
+        <div class="sec-title">Certifications</div>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-icon">☕</div>
+          <div><div class="cert-name">Java Programming</div><div class="cert-by">Infosys Springboard</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">🗄️</div>
+          <div><div class="cert-name">SQL Certification</div><div class="cert-by">HackerRank</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">🤖</div>
+          <div><div class="cert-name">Machine Learning Fundamentals</div><div class="cert-by">LearnTech</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">⚡</div>
+          <div><div class="cert-name">300+ DSA Problems Solved</div><div class="cert-by">LeetCode</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="page-wrap" style="background:var(--bg);">
+  <div class="page">
+    <div class="section reveal" id="contact">
+      <div class="sec-header">
+        <div class="sec-label">Contact</div>
+        <div class="sec-title">Let's Connect</div>
+      </div>
+      <div class="contact-box">
+        <div>
+          <div class="contact-heading">Let's build something together 🚀</div>
+          <p class="contact-sub">I'm actively looking for full-time software engineering roles. Whether it's about a role, collaboration, or just a chat about tech — feel free to reach out anytime.</p>
+        </div>
+        <div class="contact-links">
+          <div class="contact-item" onclick="copyEmail()" style="cursor:pointer;">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+            </div>
+            <div>
+              <div class="contact-label" id="email-label">Email</div>
+              <div class="contact-val">bhanuprakashreddy740@gmail.com</div>
+            </div>
+          </div>
+          <a href="tel:+919390661407" class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-val">+91 93906 61407</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/bhanurprakashreddy/" target="_blank" class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="white"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">LinkedIn</div>
+              <div class="contact-val">bhanurprakashreddy</div>
+            </div>
+          </a>
+          <a href="https://github.com/A-BhanuPrakashReddy" target="_blank" class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">GitHub</div>
+              <div class="contact-val">A-BhanuPrakashReddy</div>
+            </div>
+          </a>
+          <a href="https://leetcode.com/u/A_bhanu_prakash_reddy/" target="_blank" class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="white"><path d="M13.483 0a1.374 1.374 0 00-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 00-1.209 2.104 5.35 5.35 0 00-.125.513 5.527 5.527 0 00.062 2.362 5.83 5.83 0 00.349 1.017 5.938 5.938 0 001.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 00-1.951-.003l-2.396 2.392a3.021 3.021 0 01-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 01.066-.523 2.545 2.545 0 01.619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 00-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l1.006-1.247a1.372 1.372 0 00-.238-1.928A1.372 1.372 0 0013.483 0z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">LeetCode</div>
+              <div class="contact-val">A_bhanu_prakash_reddy</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 Avula Bhanu Prakash Reddy · Mohan Babu University · CSE (AIML) '27</footer>
+
+<script>
+  function copyEmail() {
+    const email = 'bhanuprakashreddy740@gmail.com';
+    const mailtoLink = 'mailto:' + email;
+    const gmailLink = 'https://mail.google.com/mail/?view=cm&to=' + email;
+    // Try mailto first
+    const a = document.createElement('a');
+    a.href = mailtoLink;
+    a.click();
+    // After short delay, if still on page, open Gmail as fallback
+    setTimeout(() => {
+      window.open(gmailLink, '_blank');
+    }, 1000);
+  }
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
